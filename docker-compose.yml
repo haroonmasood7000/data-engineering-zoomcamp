@@ -1,0 +1,33 @@
+services:
+  # --- Service 1: The Database ---
+  db:
+    image: postgres:16
+    container_name: pgdatabase_container
+    restart: always
+    environment:
+      POSTGRES_USER: root
+      POSTGRES_PASSWORD: root
+      POSTGRES_DB: taxi_data
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+
+  # --- Service 2: The GUI Tool (pgAdmin) ---
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: pgadmin_container
+    restart: always
+    environment:
+      # These are the credentials you will use to log into the WEBSITE
+      PGADMIN_DEFAULT_EMAIL: admin@admin.com
+      PGADMIN_DEFAULT_PASSWORD: root
+    ports:
+      # Maps port 80 inside the container to port 8080 on your computer
+      - "8080:80"
+    volumes:
+          # Volume 2: For the SETTINGS (saved passwords, server list)
+          - pgadmin-data:/var/lib/pgadmin
+volumes:
+  pg-data:
+  pgadmin-data:
